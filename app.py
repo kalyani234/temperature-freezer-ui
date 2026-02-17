@@ -48,7 +48,7 @@ def parse_with_llm(text: str) -> dict | None:
 You are a precise temperature logger.
 Extract all fridge and freezer temperatures and the overall status from the message.
 
-Return ONLY valid JSON — no extra text, no markdown, nothing else.
+Return **ONLY valid JSON** — no extra text, no markdown, nothing else.
 
 Schema:
 {{
@@ -57,6 +57,11 @@ Schema:
   "status": "OK" | "ALERT" | "UNKNOWN",
   "notes": "short optional explanation or extra info"
 }}
+
+Rules for status:
+- If any temperature is above/below safe range OR message mentions 'minor issue', 'alert', 'problem', set status = "ALERT"
+- If no temperatures or issues mentioned, set status = "UNKNOWN"
+- Otherwise, set status = "OK"
 
 If no temperatures are found:
 {{"fridges":{{}}, "freezers":{{}}, "status": "UNKNOWN", "notes": "No temperature data detected"}}
