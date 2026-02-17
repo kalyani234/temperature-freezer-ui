@@ -28,10 +28,10 @@ Fridge 1: 4°C, Fridge 2: 6.2°C, Freezer 1: -19°C, Freezer 2: -20°C, minor is
 
 ---
 
-Demo
+### Output
 <img width="551" height="561" alt="Screenshot 2026-02-17 at 5 38 51 PM" src="https://github.com/user-attachments/assets/58febe1f-f8c1-4ab4-af6f-1c573ee01558" />
 
-
+--- 
 ## **Installation / Local Development**
 
 1. **Clone the repo**
